@@ -62,17 +62,21 @@ public class OrderSummary {
     int premiumCount = 0;
     double discount = 0.0;
 
-    // TODO (Split Loop, 13.5): this single loop does two unrelated jobs —
+    //  (Split Loop, 13.5): this single loop does two unrelated jobs —
     //      accumulating the subtotal and counting premium items. Split it into
     //      two loops, then consider Extract Method (13.2) on each one.
+
     for (int i = 0; i < itemPrices.length; i++) {
       subtotal += itemPrices[i];
+    }
+
+    for (int i = 0; i < itemPrices.length; i++) {
       if (itemPrices[i] >= 100.0) {
         premiumCount++;
       }
     }
 
-    // TODO: replace the magic numbers below with named constants.
+    //  replace the magic numbers below with named constants.
     if (subtotal > 200.0) {
       discount = subtotal * 0.10;
     }
